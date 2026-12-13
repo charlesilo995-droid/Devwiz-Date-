@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160b22">
+<title>Login | DEVWIZ Date</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#160b22;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.container{width:100%;max-width:430px}
+.logo{font-family:Outfit,sans-serif;font-size:27px;font-weight:800;text-align:center;margin-bottom:32px}
+.logo span{color:#e879f9}
+.card{background:#24132f;border:1px solid #493052;border-radius:24px;padding:32px 26px;box-shadow:0 20px 60px #0005}
+h1{font-family:Outfit,sans-serif;font-size:30px;margin-bottom:8px}
+.subtitle{color:#c5b5ca;font-size:14px;margin-bottom:28px}
+label{display:block;font-size:13px;font-weight:600;margin:18px 0 8px}
+input{width:100%;padding:15px;border:1px solid #594361;border-radius:12px;background:#190e23;color:#fff;font:inherit;outline:none}
+input:focus{border-color:#d946ef}
+.password{position:relative}
+.password button{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;color:#e879f9;cursor:pointer}
+.forgot{text-align:right;margin-top:12px}
+a{color:#e879f9;text-decoration:none}
+.submit{width:100%;padding:16px;margin-top:25px;border:0;border-radius:12px;background:linear-gradient(100deg,#c026d3,#8b5cf6);color:white;font-size:16px;font-weight:700;cursor:pointer}
+.message{display:none;margin-top:16px;color:#fda4af;font-size:13px;line-height:1.5}
+.bottom{text-align:center;color:#c5b5ca;margin-top:24px;font-size:14px}
+.back{text-align:center;margin-top:24px;font-size:14px}
+</style>
+</head>
+<body>
+<main class="container">
+<div class="logo">DEVWIZ<span> Date</span></div>
+<section class="card">
+<h1>Welcome back</h1>
+<p class="subtitle">Sign in to continue your journey.</p>
+<form id="loginForm">
+<label for="email">Email address</label>
+<input id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+
+<label for="password">Password</label>
+<div class="password">
+<input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+<button type="button" id="toggle">Show</button>
+</div>
+
+<div class="forgot"><a href="forgot-password.html">Forgot password?</a></div>
+<button class="submit" type="submit">Log in</button>
+<p class="message" id="message"></p>
+</form>
+<p class="bottom">New to DEVWIZ Date? <a href="signup.html">Create an account</a></p>
+</section>
+<p class="back"><a href="index.html">← Back to homepage</a></p>
+</main>
+<script>
+const password=document.getElementById('password');
+document.getElementById('toggle').addEventListener('click',function(){
+ const showing=password.type==='password';
+ password.type=showing?'text':'password';
+ this.textContent=showing?'Hide':'Show';
+});
+document.getElementById('loginForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const message=document.getElementById('message');
+ message.style.display='block';
+ message.textContent='Login is not connected yet. We will activate secure account sign-in in a later step.';
+});
+</script>
+</body>
+</html>
