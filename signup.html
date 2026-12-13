@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160b22">
+  <meta name="description" content="Create your DEVWIZ Date account and start meeting people.">
+  <title>Create account — DEVWIZ Date</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:28px 16px;color:#fff;font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 15% 10%,#48205e 0,transparent 42%),radial-gradient(ellipse at 90% 90%,#552044 0,transparent 38%),#160b22;display:grid;place-items:center}
+    a{color:#f5a7df;text-decoration:none}a:hover{text-decoration:underline}.wrap{width:100%;max-width:490px}.brand{font:800 29px Outfit,sans-serif;letter-spacing:1px;text-align:center;margin-bottom:22px}.brand span{color:#f08bd1}.card{padding:34px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:24px;box-shadow:0 24px 70px #08030d66;backdrop-filter:blur(14px)}
+    h1{font:700 30px Outfit,sans-serif;margin:0 0 8px;text-align:center}.sub{text-align:center;color:#c9bccc;margin:0 0 26px;font-size:14px;line-height:1.6}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{margin-bottom:16px}.field label{display:block;font-size:13px;font-weight:600;margin:0 0 8px;color:#f2e9f4}.field input{width:100%;padding:14px 15px;border-radius:12px;border:1px solid #634b6c;background:#21132b;color:white;font:inherit;outline:none}.field input:focus{border-color:#ec8bcf;box-shadow:0 0 0 3px #ec8bcf20}.field input::placeholder{color:#9e8da4}.password{display:flex;gap:8px}.password input{min-width:0;flex:1}.show{border:1px solid #634b6c;border-radius:12px;background:#30203a;color:#f4d9ef;padding:0 12px;cursor:pointer}.checks{font-size:13px;color:#d7cbd9;line-height:1.55;margin:4px 0 18px}.checks label{display:flex;gap:10px;align-items:flex-start;margin:11px 0}.checks input{accent-color:#e779c7;margin-top:3px}.submit{width:100%;border:0;border-radius:13px;padding:15px;background:linear-gradient(100deg,#ed78c8,#9c69ed);color:white;font:700 16px Outfit,sans-serif;cursor:pointer}.submit:hover{filter:brightness(1.08)}.message{display:none;padding:12px 14px;margin:0 0 16px;border-radius:10px;background:#3c203c;color:#ffd5ef;font-size:13px;line-height:1.5}.bottom{text-align:center;color:#c9bccc;font-size:14px;margin:21px 0 0}.back{text-align:center;margin-top:20px;font-size:13px;color:#c9bccc}@media(max-width:420px){.card{padding:25px 19px}.grid{grid-template-columns:1fr;gap:0}h1{font-size:27px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand">DEVWIZ<span>.</span></div>
+    <section class="card">
+      <h1>Create your account</h1>
+      <p class="sub">Join DEVWIZ Date and start making meaningful connections.</p>
+      <div class="message" id="message" role="alert"></div>
+      <form id="signupForm">
+        <div class="grid">
+          <div class="field"><label for="firstName">First name</label><input id="firstName" name="firstName" autocomplete="given-name" placeholder="First name" required></div>
+          <div class="field"><label for="lastName">Last name</label><input id="lastName" name="lastName" autocomplete="family-name" placeholder="Last name" required></div>
+        </div>
+        <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+        <div class="field"><label for="dob">Date of birth</label><input id="dob" name="dob" type="date" autocomplete="bday" required></div>
+        <div class="field"><label for="password">Password</label><div class="password"><input id="password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required><button class="show" type="button" data-target="password">Show</button></div></div>
+        <div class="field"><label for="confirmPassword">Confirm password</label><div class="password"><input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter password again" required><button class="show" type="button" data-target="confirmPassword">Show</button></div></div>
+        <div class="checks">
+          <label><input id="ageCheck" type="checkbox" required><span>I confirm that I am 18 years old or above.</span></label>
+          <label><input id="termsCheck" type="checkbox" required><span>I agree to the <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.</span></label>
+        </div>
+        <button class="submit" type="submit">Create account</button>
+      </form>
+      <p class="bottom">Already have an account? <a href="login.html">Log in</a></p>
+    </section>
+    <p class="back"><a href="index.html">← Back to DEVWIZ Date</a></p>
+  </main>
+  <script>
+    const form=document.getElementById('signupForm');
+    const message=document.getElementById('message');
+    document.querySelectorAll('.show').forEach(button=>button.addEventListener('click',()=>{
+      const input=document.getElementById(button.dataset.target);
+      input.type=input.type==='password'?'text':'password';
+      button.textContent=input.type==='password'?'Show':'Hide';
+    }));
+    form.addEventListener('submit',event=>{
+      event.preventDefault();
+      const birth=new Date(document.getElementById('dob').value+'T00:00:00');
+      const today=new Date();
+      let age=today.getFullYear()-birth.getFullYear();
+      const month=today.getMonth()-birth.getMonth();
+      if(month<0||(month===0&&today.getDate()<birth.getDate()))age--;
+      const password=document.getElementById('password').value;
+      const confirm=document.getElementById('confirmPassword').value;
+      message.style.display='block';
+      if(!Number.isFinite(birth.getTime())||age<18){message.textContent='You must be 18 or older to create a DEVWIZ Date account.';return;}
+      if(password!==confirm){message.textContent='Your passwords do not match. Please check and try again.';return;}
+      message.textContent='The signup form is ready, but account registration is not connected yet. We will connect secure account creation in the next step. No account has been created.';
+    });
+  </script>
+</body>
+</html>
